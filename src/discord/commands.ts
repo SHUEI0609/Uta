@@ -6,6 +6,7 @@ const onOff = [
 ] as const;
 
 export const commandDefinitions = [
+  new SlashCommandBuilder().setName('kao').setDescription('ランダムな顔文字を1つ表示する'),
   new SlashCommandBuilder().setName('url').setDescription('ランダムなURLを生成し、有効なものが見つかるまで探す'),
   new SlashCommandBuilder()
     .setName('ai').setDescription('AIへ明示的に質問・依頼する')

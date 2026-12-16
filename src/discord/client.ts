@@ -1,3 +1,4 @@
+import { randomInt } from 'node:crypto';
 import {
   ActionRowBuilder, Attachment, ButtonBuilder, ButtonStyle, ChatInputCommandInteraction, Client,
   Events, GatewayIntentBits, Message, MessageFlags, Partials, type ButtonInteraction,
@@ -66,7 +67,19 @@ export function createDiscordClient(config: AppConfig, services: DiscordServices
   return client;
 }
 
+const kaomoji = [
+  '(・∀・)', '(´・ω・`)', '٩(ˊᗜˋ)و', '( ˘ω˘ )', '(ง •̀ω•́)ง',
+  '(´；ω；｀)', 'Σ(ﾟДﾟ)', '(≧▽≦)', '壁｜ω・)', '(๑´ڡ`๑)',
+  '(ΦωΦ)', 'ヾ(｡･ω･｡)ﾉ', '( ﾟдﾟ )', '(￣▽￣)', '(｡•́︿•̀｡)',
+  '(｀・ω・´)ゞ', '( ˙꒳˙ )', '(っ・ω・)っ', 'ヽ(；▽；)ノ', '( ˶ˆᗜˆ˵ )',
+];
+
 async function handleCommand(interaction: ChatInputCommandInteraction, services: DiscordServices): Promise<void> {
+  if (interaction.commandName === 'kao') {
+    await interaction.reply({ content: kaomoji[randomInt(kaomoji.length)]! });
+    return;
+  }
+
   const guildId = interaction.guildId ?? 'dm';
   const channelId = interaction.channelId;
   if (interaction.commandName === 'url') {

@@ -17,6 +17,23 @@ vi.mock('node:crypto', async (importOriginal) => ({
   ...await importOriginal<typeof import('node:crypto')>(), randomInt,
 }));
 
+it('/kao を登録し、実行ごとにランダムな顔文字を1つ返す', async () => {
+  expect(commandDefinitions.some((command) => command.name === 'kao')).toBe(true);
+  const client = createDiscordClient(loadConfig(), {} as DiscordServices);
+  const reply = vi.fn();
+  const interaction = {
+    isChatInputCommand: () => true, commandName: 'kao', reply,
+  } as unknown as ChatInputCommandInteraction;
+
+  randomInt.mockReturnValueOnce(0).mockReturnValueOnce(1);
+  const handle = client.listeners('interactionCreate')[0]!;
+  await handle(interaction);
+  await handle(interaction);
+  await client.destroy();
+
+  expect(reply.mock.calls).toEqual([[{ content: '(・∀・)' }], [{ content: '(´・ω・`)' }]]);
+});
+
 describe('/url', () => {
   let client: Client;
   let statuses: number[];

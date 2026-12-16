@@ -4,6 +4,7 @@
 
 ## 実装済み機能
 
+- `/kao` でランダムな顔文字を1つ表示
 - `/ai`、`/auth`、`/tasks`、`/memory`、`/url`（英数字10〜15文字の `.com` URLをランダム生成し、HTTPSで2xxが返るまで探索。固定候補・試行回数の上限なし。IPv4の公開アドレスだけを確認し、転送先はたどりません）
 - Mention、BotへのReply、移行期間用の既存`!ai`
 - Discordの上限に合わせた、コードフェンスを保つ長文分割
@@ -182,7 +183,7 @@ Botは実行前に対象、変更ファイル、危険度を表示します。�
 - SecretらしいメッセージはMemoryへ保存せず、GitHub credential値はprompt・監査ログへ含めません。
 - ZIPは10MB、50 files、展開後20MBまで。実行ファイルは実行しません。
 - HarnessのShell/File/Web toolsは`config/dsh.cordis.patch.yml`で無効です。外部操作はDiscord側の認可済みserviceだけが行います。
-- 無料AI停止中も`/auth`、`/tasks`、`/memory`、`/url`、retention cleanupは継続します。
+- 無料AI停止中も`/auth`、`/tasks`、`/memory`、`/kao`、`/url`、retention cleanupは継続します。
 
 ## テスト
 
